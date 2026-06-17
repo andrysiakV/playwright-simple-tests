@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 
 def test_login():
     with sync_playwright() as p:
@@ -12,9 +12,9 @@ def test_login():
 
         page.click("button[type='submit']")
 
-        message = page.locator("#flash").inner_text()
+        message = page.locator("#flash")
 
-        assert "You logged into a secure area!" in message
+        expect(message).to_contain_text("You logged into a secure area!")
 
         print("TEST PASSED ✅")
 
